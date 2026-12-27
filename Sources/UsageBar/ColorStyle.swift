@@ -1,5 +1,4 @@
-// The two color schemes, chosen in 设置 › 配色 (the design drafts are design/scheme-1.png and
-// design/scheme-2.png):
+// The two color schemes, chosen in 设置 › 配色 (compared in prototype/public/board.html):
 //   • 品牌色: each service's tube takes its brand color. A low tube keeps its color and gets an
 //     amber rim instead (Claude's terra cotta is too close to the amber warning); a critical one
 //     turns red, which no brand uses.

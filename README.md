@@ -94,7 +94,7 @@ open /Applications/UsageBar.app --args --open --open-delay 16    # 等数据加�
 
 ## 设计原型
 
-`prototype/` 里是网页版设计原型，新的界面和动效都先在这里做，定了再写进 App。用法见 [prototype/README.md](prototype/README.md)。设计截图在 `design/`。
+`prototype/` 里是网页版设计原型，新的界面和动效都先在这里做，定了再写进 App。用法见 [prototype/README.md](prototype/README.md)。
 
 ## 第三方
 

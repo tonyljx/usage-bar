@@ -10,7 +10,6 @@
   .lede { margin: 6px 0 28px; color: #55585e; max-width: 980px; }
   .grid { display: grid; grid-template-columns: repeat(4, 404px); gap: 22px 26px; }
   figure { margin: 0; }
-  figure img { width: 404px; display: block; border-radius: 22px; }
   figcaption { margin-top: 10px; display: flex; align-items: center; gap: 8px; font-weight: 600; }
   figcaption small { font-weight: 400; color: #5f6368; }
   .sw { width: 14px; height: 14px; border-radius: 4px; flex: none; box-shadow: inset 0 0 0 .5px rgba(0,0,0,.15); }
@@ -32,15 +31,15 @@
   <p class="lede">所有管子统一用一个主题色，面板左上角的光晕跟着主题色变。快用完时（剩 ≤25%）液体变琥珀色，≤10% 变红，四套配色下都能一眼看出来。示例：Claude 5 小时只剩 19%。</p>
   <div class="grid">
     <div class="row-label">深色</div>
-    <figure><img src="shots/hd-s1-mint-dark.png"><figcaption><i class="sw" style="background:#35d5c1"></i>薄荷青 <small>当前这套</small></figcaption></figure>
-    <figure><img src="shots/hd-s1-mist-dark.png"><figcaption><i class="sw" style="background:#8cb6ff"></i>雾蓝</figcaption></figure>
-    <figure><img src="shots/hd-s1-lavender-dark.png"><figcaption><i class="sw" style="background:#b9a3ff"></i>薰衣草</figcaption></figure>
-    <figure><img src="shots/hd-s1-cindy-dark.png"><figcaption><i class="sw" style="background:#e9e5de"></i>Cindy 原色 <small>暖白液体 + 橙色光晕</small></figcaption></figure>
+    <figure><figcaption><i class="sw" style="background:#35d5c1"></i>薄荷青 <small>当前这套</small></figcaption></figure>
+    <figure><figcaption><i class="sw" style="background:#8cb6ff"></i>雾蓝</figcaption></figure>
+    <figure><figcaption><i class="sw" style="background:#b9a3ff"></i>薰衣草</figcaption></figure>
+    <figure><figcaption><i class="sw" style="background:#e9e5de"></i>Cindy 原色 <small>暖白液体 + 橙色光晕</small></figcaption></figure>
     <div class="row-label">浅色</div>
-    <figure><img src="shots/hd-s1-mint-light.png"><figcaption><i class="sw" style="background:#1fbfaa"></i>薄荷青</figcaption></figure>
-    <figure><img src="shots/hd-s1-mist-light.png"><figcaption><i class="sw" style="background:#5b97f8"></i>雾蓝</figcaption></figure>
-    <figure><img src="shots/hd-s1-lavender-light.png"><figcaption><i class="sw" style="background:#9a7ef5"></i>薰衣草</figcaption></figure>
-    <figure><img src="shots/hd-s1-cindy-light.png"><figcaption><i class="sw" style="background:#5a544c"></i>Cindy 原色 <small>暖黑液体</small></figcaption></figure>
+    <figure><figcaption><i class="sw" style="background:#1fbfaa"></i>薄荷青</figcaption></figure>
+    <figure><figcaption><i class="sw" style="background:#5b97f8"></i>雾蓝</figcaption></figure>
+    <figure><figcaption><i class="sw" style="background:#9a7ef5"></i>薰衣草</figcaption></figure>
+    <figure><figcaption><i class="sw" style="background:#5a544c"></i>Cindy 原色 <small>暖黑液体</small></figcaption></figure>
   </div>
 </section>
 
@@ -73,15 +72,6 @@
     <li>选中的管子描边用它自己的品牌色；细节卡片的底色带一点品牌色，进度条和"稳 / 很充裕"标签也跟着变。</li>
     <li>没有列出的服务，回落到中性色。</li>
   </ul>
-  <div class="grid">
-    <div class="row-label">都充足 · 选中 Codex</div>
-    <figure><img src="shots/hd-s2-calm-dark.png"><figcaption>深色</figcaption></figure>
-    <figure><img src="shots/hd-s2-calm-light.png"><figcaption>浅色</figcaption></figure>
-    <div class="row-label" style="grid-column:auto / span 2; visibility:hidden">.</div>
-    <div class="row-label">Claude 快用完 · 选中 Claude</div>
-    <figure><img src="shots/hd-s2-warn-dark.png"><figcaption>深色</figcaption></figure>
-    <figure><img src="shots/hd-s2-warn-light.png"><figcaption>浅色</figcaption></figure>
-  </div>
 </section>
 <script>
   const set = new URLSearchParams(location.search).get('set');

@@ -144,7 +144,7 @@ Under a tube, `ProviderNames.shortPlan` shortens the name (`SuperGrok Plus` → 
 - While the page is on screen, `UsageStore.setBillVisible` rebuilds the bill every minute (`billInterval`) with fresh scans; closing the panel stops the timer. A past day is not recounted and says 已结账.
 - ⌘Y (`toggleYesterday`, from StatusController's key monitor) opens yesterday's bill from any page, or goes back to today's.
 - The calendar is drawn inside the panel, not as a popover, because a click in another window closes the panel. Esc closes it before the panel (`store.billCalendarOpen`).
-- Design drafts: `design/today-bill-*.png`, `past-bill-*.png`, `summary-bill-*.png`. In the prototype, open `?demo=warn` and click 今日账单 (browsers only play sound after a click); U simulates a recount.
+- Design drafts: in the prototype, open `?demo=warn` and click 今日账单 (browsers only play sound after a click); U simulates a recount.
 - Motion. The timings are the prototype's (`prototype/public/bill.js`); keep the two in step.
   - Printing, on opening (or when the first count lands), and again whenever another bill is chosen, even mid-print (a superseded `print()` must not clean up after the new one): the paper steps out 14 pt at a time (`Feed`), and each `Printed` line darkens when the paper reaches it. Lines time this themselves from the `PrintPlan` set once per print, so a step only moves the mask and the sheet's edge. Share bars fill and the total counts up as their lines print. At the end the paper jolts, as if torn.
   - Pull to reprint: drag the paper, or swipe down with two fingers (a local scroll-wheel monitor), past 58 pt. Letting go tears it off, recounts and prints again; short of that it springs back.
@@ -214,7 +214,7 @@ Keep `NOTICE` current when porting more.
 
 - Record every change in `CHANGELOG.md`, in Chinese, before finishing: under today's date (newest first), grouped as 新增 / 变更 / 修复, written as what the user will notice. Then commit it together with the change, locally on `main`, with a Chinese message. Push only when asked.
 - Discuss the plan before writing code for new features.
-- Show design changes in the web prototype or as screenshots in `design/` first.
+- Show design changes in the web prototype or as screenshots first. Screenshots go in `design/`, which git ignores: the repo is public, and they show real usage. Never commit real spend, emails or home paths; the figures in `demo.js` are made up.
 - Verify UI by launching the installed app and capturing only the panel window (`screencapture -l <windowid>`).
   - Any click outside the panel closes it, including the owner's own clicks while they keep working. If the panel keeps vanishing, stop relaunching their app and say what was not checked.
   - Use `--open-delay` so the panel opens with data loaded, and capture right away.

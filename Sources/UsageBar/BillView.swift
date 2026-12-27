@@ -1,6 +1,5 @@
 // 今日账单: a day's spend per model, or the last 7 or 30 days' added up, drawn as a thermal-printer
-// receipt (design drafts: design/today-bill-*.png, past-bill-*.png, summary-bill-*.png; prototype
-// `?demo=warn`, then 今日账单, in prototype/public/bill.js).
+// receipt (design draft: the web prototype with `?demo=warn`, then 今日账单; prototype/public/bill.js).
 // - The tabs and the calendar (BillCalendar) choose the bill; each choice prints a new receipt.
 // - Opening it prints the receipt: the paper steps out of the slot, each line darkens as it
 //   passes, share bars fill, the total counts up, and the paper is torn off. With sound
