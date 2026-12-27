@@ -105,3 +105,7 @@ open /Applications/UsageBar.app --args --open --open-delay 16    # 等数据加�
 - 数字字体是 Barlow Condensed（OFL）。
 - Antigravity 数据库的读取方式移植自 [T3 Code](https://github.com/pingdotgg/t3code)（MIT）。
 - 价格数据来自 LiteLLM（MIT）。
+
+## 许可证
+
+[Apache-2.0](LICENSE)。用到的第三方代码、图标和字体各自的许可见 [NOTICE](NOTICE)。

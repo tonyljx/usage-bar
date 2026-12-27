@@ -13,7 +13,7 @@ rm -rf "$APP"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 cp "$BIN/UsageBar" "$APP/Contents/MacOS/UsageBar"
 cp -R "$BIN/UsageBar_UsageBar.bundle" "$APP/Contents/Resources/"
-cp NOTICE "$APP/Contents/Resources/NOTICE"
+cp LICENSE NOTICE "$APP/Contents/Resources/"
 
 cat > "$APP/Contents/Info.plist" <<PLIST
 <?xml version="1.0" encoding="UTF-8"?>
