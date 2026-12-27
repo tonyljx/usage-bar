@@ -633,6 +633,9 @@ private struct Paper: View, Equatable {
   private var foot: some View {
     VStack(spacing: 2) {
       Text("按 API 公开价估算，不是实际扣款").printed()
+      if bill?.hasBorrowedPrice == true {
+        Text(PriceTable.neonSNote).help("可以在 设置 › 账单计价 里关掉").printed()
+      }
       Text(bill?.pricesCheckedAt.map { "价格表 LiteLLM · \(Format.time($0)) 已核对" } ?? "价格表 LiteLLM · 还没取到")
         .help("Claude、Codex 用 CodexBar 算的价；Antigravity 按 LiteLLM 公开价格表算，价格表每 5 分钟和 GitHub 核对一次")
         .printed()
@@ -716,7 +719,7 @@ private struct LineRow: View {
           .lineLimit(1)
           .truncationMode(.tail)
           .frame(maxWidth: .infinity, alignment: .leading)
-          .help(line.folded.isEmpty ? line.model : line.folded.map { "\($0.name)  \($0.cost.map { Format.money($0, code: "USD") } ?? "未计价")" }.joined(separator: "\n"))
+          .help(line.folded.isEmpty ? line.model + (line.borrowedPrice ? "\n" + PriceTable.neonSNote : "") : line.folded.map { "\($0.name)  \($0.cost.map { Format.money($0, code: "USD") } ?? "未计价")" }.joined(separator: "\n"))
         Text(Format.tokensCN(line.tokens)).foregroundStyle(Receipt.ink2).frame(width: 56, alignment: .trailing)
         Group {
           if let cost = line.cost {

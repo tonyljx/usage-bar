@@ -51,6 +51,24 @@ final class BillTests: XCTestCase {
                                                  Bill.Line(model: "orchestrator", tokens: 50, cost: nil)])
   }
 
+  func testNeonSBorrowsNeonsPriceUntilItHasItsOwn() throws {
+    let calls = [call("gemini-4-neon-s", at: day(0), input: 1000), call("gemini-4-neon", at: day(0), input: 3000)]
+    let bill = book(nil, calls).bill(for: .today)
+    XCTAssertEqual(bill.services.first?.lines, [Bill.Line(model: "gemini-4-neon", tokens: 3000, cost: 3),
+                                                Bill.Line(model: "gemini-4-neon-s", tokens: 1000, cost: 1, borrowedPrice: true)])
+    XCTAssertTrue(bill.hasBorrowedPrice)
+    XCTAssertTrue(book(nil, calls).bill(for: .range(7)).hasBorrowedPrice)
+
+    var off = prices
+    off.neonSAsNeon = false
+    XCTAssertNil(off.rate(for: "gemini-4-neon-s"))
+    XCTAssertNil(prices.rate(for: "gemini-4-carbon-s"))
+
+    let listed = try PriceTable(litellm: Data(#"{"gemini-4-neon":{"input_cost_per_token":1,"output_cost_per_token":2},"gemini/gemini-4-neon-s":{"input_cost_per_token":5,"output_cost_per_token":6}}"#.utf8))
+    XCTAssertEqual(listed.rate(for: "gemini-4-neon-s")?.input, 5)
+    XCTAssertNil(listed.standIn(for: "gemini-4-neon-s"))
+  }
+
   func testSummariesAddUpTheirDaysTodayIncluded() {
     let book = book(report(["claude": [0: ["claude-opus-5-5": 1], -6: ["claude-opus-5-5": 10], -7: ["claude-opus-5-5": 100],
                                        -29: ["claude-opus-5-5": 1000], -30: ["claude-opus-5-5": 9999]]]))

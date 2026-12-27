@@ -13,6 +13,11 @@ struct TokenRate: Equatable, Sendable {
 
 struct PriceTable: Sendable {
   private var rates: [String: TokenRate] = [:]
+  /// 设置 › 账单计价: price Neon S as Neon while it has no public price of its own.
+  var neonSAsNeon = true
+
+  static let neonSKey = "neonSAsNeon"
+  static let neonSNote = "Neon S 还没有公开价，暂按 Neon 估算"
 
   var count: Int { rates.count }
 
@@ -61,9 +66,26 @@ struct PriceTable: Sendable {
 
   /// The price of a model as Antigravity names it: by its base name first, then as written.
   func rate(for model: String) -> TokenRate? {
-    let key = model.trimmingCharacters(in: .whitespaces).lowercased()
-    let plain = key.split(separator: "[").first.map(String.init) ?? key
+    listed(model) ?? standIn(for: model).flatMap { rates[$0] }
+  }
+
+  /// The model whose price is borrowed for one that has none. Antigravity has run
+  /// `gemini-4-neon-s` since 2026-12-23 under its own model id; Google lists no price for it, so
+  /// this is a guess, unlike the suffixes in `baseModel`. A listed price takes over by itself.
+  func standIn(for model: String) -> String? {
+    guard neonSAsNeon, listed(model) == nil, Self.baseModel(Self.plain(model)) == "gemini-4-neon-s",
+          rates["gemini-4-neon"] != nil else { return nil }
+    return "gemini-4-neon"
+  }
+
+  private func listed(_ model: String) -> TokenRate? {
+    let plain = Self.plain(model)
     return rates[Self.baseModel(plain)] ?? rates[plain]
+  }
+
+  private static func plain(_ model: String) -> String {
+    let key = model.trimmingCharacters(in: .whitespaces).lowercased()
+    return key.split(separator: "[").first.map(String.init) ?? key
   }
 
   /// Antigravity appends a variant to the model it ran: `gemini-4-neon-r`, `gemini-4-hydrogen-
@@ -108,6 +130,8 @@ actor PriceBook {
   func current(maxAge: TimeInterval = PriceBook.minimumInterval) async -> PriceTable? {
     loadCache()
     if checkedAt.map({ Date().timeIntervalSince($0) >= maxAge }) ?? true { await check() }
+    var table = table
+    table?.neonSAsNeon = UserDefaults.standard.object(forKey: PriceTable.neonSKey) as? Bool ?? true
     return table
   }
 

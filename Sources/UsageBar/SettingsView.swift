@@ -12,6 +12,8 @@ struct SettingsView: View {
   @State private var launchAtLogin = SMAppService.mainApp.status == .enabled
   /// 今日账单's printer sound; on unless turned off here.
   @AppStorage(ReceiptSound.settingKey) private var billSound = true
+  /// Price Gemini 4 Neon S as Neon until it has a public price; on unless turned off here.
+  @AppStorage(PriceTable.neonSKey) private var neonSAsNeon = true
 
   /// Preview services for the 品牌色 card: the ones on screen, else the usual four.
   private var previewIDs: [String] {
@@ -69,6 +71,23 @@ struct SettingsView: View {
           .padding(.leading, 22)
           .padding(.top, 6)
       }
+
+      SectionTitle("账单计价")
+      SettingRow(title: "Neon S 按 Neon 计价") {
+        Toggle("", isOn: $neonSAsNeon)
+          .toggleStyle(.switch)
+          .controlSize(.small)
+          .labelsHidden()
+      }
+      .glassCard(cornerRadius: 14)
+      .padding(.horizontal, 14)
+      .onChange(of: neonSAsNeon) { store.repriceCosts() }
+      Text("Gemini 4 Neon S 还没有公开价，暂按 Neon 的价格估算，查到公开价后自动改用；关掉则显示「未计价」")
+        .font(.system(size: 11))
+        .foregroundStyle(Palette.ink3)
+        .fixedSize(horizontal: false, vertical: true)
+        .padding(.horizontal, 22)
+        .padding(.top, 6)
 
       SectionTitle("通用")
       VStack(spacing: 0) {

@@ -47,6 +47,8 @@ struct Bill: Equatable, Sendable {
     var tokens: Double
     /// Nil: no public price for this model.
     var cost: Double?
+    /// The cost is a guess at another model's price (Neon S at Neon's).
+    var borrowedPrice = false
     /// A summary's last line of a service: the smaller models it stands for.
     var folded: [Line] = []
 
@@ -79,6 +81,7 @@ struct Bill: Equatable, Sendable {
   var tokens: Double { services.reduce(0) { $0 + $1.lines.reduce(0) { $0 + $1.tokens } } }
   var modelCount: Int { services.reduce(0) { $0 + $1.lines.reduce(0) { $0 + max(1, $1.folded.count) } } }
   var isEmpty: Bool { services.isEmpty }
+  var hasBorrowedPrice: Bool { services.contains { $0.lines.contains { $0.borrowedPrice || $0.folded.contains(where: \.borrowedPrice) } } }
   var isSummary: Bool { !days.isEmpty }
   var usedDays: Int { days.count { $0.used } }
   /// Spend per day that had any use.
@@ -166,6 +169,7 @@ struct BillBook: Equatable, Sendable {
         var sum = lines[service.id]?[line.model] ?? Bill.Line(model: line.model, tokens: 0, cost: nil)
         sum.tokens += line.tokens
         if let cost = line.cost { sum.cost = (sum.cost ?? 0) + cost }
+        if line.borrowedPrice { sum.borrowedPrice = true }
         lines[service.id, default: [:]][line.model] = sum
       }
     }
@@ -218,6 +222,7 @@ struct BillBook: Equatable, Sendable {
       var line = byDay[days[index]]?[model] ?? Bill.Line(model: model, tokens: 0, cost: nil)
       line.tokens += Double(call.tokens)
       if let rate = prices?.rate(for: call.model) { line.cost = (line.cost ?? 0) + call.cost(rate) }
+      if prices?.standIn(for: call.model) != nil { line.borrowedPrice = true }
       byDay[days[index], default: [:]][model] = line
     }
     return byDay.mapValues { Array($0.values) }

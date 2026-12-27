@@ -209,6 +209,14 @@ final class UsageStore: ObservableObject {
     }
   }
 
+  /// 设置 › 账单计价 changed: price everything again, after any count that began with the old setting.
+  func repriceCosts() {
+    Task {
+      await costTask?.value
+      refreshCosts(fresh: false)
+    }
+  }
+
   /// Called when the panel opens: replays motion, and refreshes if the data is older than the interval.
   func panelOpened() {
     openToken += 1

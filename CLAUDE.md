@@ -42,6 +42,7 @@ Run `swift test` for the Claude quota, pace and bill regression tests. There is 
   - `providerOrder`: ordered service IDs saved when the user drops a tube. Independent of the selection and fetch order.
   - `planOverrides`: plans typed in 设置 › 订阅套餐, by service id. It is seeded with `antigravity = Ultra`.
   - `billSound`: 设置 › 账单音效. Missing means on.
+  - `neonSAsNeon`: 设置 › 账单计价. Missing means on.
 - Caches, all in `~/Library/Caches/UsageBar/`:
   - `serve-last.json`: the last serve-mode result.
   - `agy-last.json`: the last good `agy usage --json`.
@@ -126,6 +127,7 @@ Under a tube, `ProviderNames.shortPlan` shortens the name (`SuperGrok Plus` → 
   - Copies of one call (`gen_metadata`, `steps`, other files) are merged by request id. Unnamed models are named from other calls with the same model id, then T3's id table.
   - Priced with LiteLLM's table (`Prices.swift`): `PriceBook` downloads it from GitHub with an ETag at most every 5 minutes (every minute while the bill is open) and caches it in `Caches/UsageBar/litellm-prices.json`.
   - Variant suffixes (`-r`, `-xhigh`, `-tiered-high`, …) are priced as the base model. T3 Code does not strip `-r`, so it leaves `gemini-4-neon-r` unpriced.
+  - `gemini-4-neon-s` has no public price. `PriceTable.standIn` prices it as Neon while `neonSAsNeon` is on, and the receipt says so. It stays its own line, and a listed price takes over by itself. Do not add `-s` to `baseModel`: that would merge the lines and hide the guess.
   - Orchestrator and worker models have no public price and are shown as 未计价.
 - `UsageStore.costSummary` feeds `CostCard`.
 - The card shows today's and the last 30 days' totals. Its share bar and legend are by 30-day cost.
@@ -210,6 +212,7 @@ Keep `NOTICE` current when porting more.
 
 ## Working with the owner
 
+- Record every change in `CHANGELOG.md`, in Chinese, before finishing: under today's date (newest first), grouped as 新增 / 变更 / 修复, written as what the user will notice. Then commit it together with the change, locally on `main`, with a Chinese message. Push only when asked.
 - Discuss the plan before writing code for new features.
 - Show design changes in the web prototype or as screenshots in `design/` first.
 - Verify UI by launching the installed app and capturing only the panel window (`screencapture -l <windowid>`).
