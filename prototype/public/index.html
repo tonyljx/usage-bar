@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Usage Bar</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Shared liquid fills, referenced by every tube. -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <linearGradient id="liquid-ok" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--liquid)"/><stop offset="1" style="stop-color:var(--liquid2)"/></linearGradient>
+      <linearGradient id="liquid-warn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--warn)"/><stop offset="1" style="stop-color:var(--warn2)"/></linearGradient>
+      <linearGradient id="liquid-error" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--error)"/><stop offset="1" style="stop-color:var(--error2)"/></linearGradient>
+    </defs>
+  </svg>
+
+  <nav class="menubar" aria-label="菜单栏（预览）">
+    <span class="dim">●</span><span>Finder</span><span class="dim">文件</span><span class="dim">编辑</span><span class="dim">显示</span>
+    <span class="spacer"></span>
+    <i class="glyph"></i><i class="glyph round"></i>
+    <button class="status-item" id="status-item" aria-expanded="true" aria-controls="panel" title="AI 用量"></button>
+    <i class="glyph"></i>
+    <span id="clock"></span>
+  </nav>
+
+  <div class="stage">
+    <section class="panel" id="panel" data-open="true" aria-label="AI 用量">
+      <header>
+        <div>
+          <h1>AI 用量</h1>
+          <p class="headline" id="headline">正在从 CodexBar 读取…</p>
+        </div>
+        <button class="icon-button refresh" id="refresh" title="刷新（⌘R）" aria-label="刷新">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13.5 8a5.5 5.5 0 1 1-1.6-3.9"/><path d="M13.5 2.5v3h-3"/></svg>
+        </button>
+      </header>
+      <div class="sources" id="sources" role="tablist" aria-label="服务"></div>
+      <div id="detail"></div>
+      <div id="cost"></div>
+      <div class="unmeasured" id="unmeasured"></div>
+      <div id="bill"></div>
+      <footer>
+        <span id="updated">—</span>
+        <span class="links"><button id="bill-button" title="今天每个模型花了多少，实时更新">今日账单</button><button title="打开 CodexBar 设置">CodexBar</button><button title="设置">设置</button></span>
+      </footer>
+    </section>
+  </div>
+
+  <div class="preview-controls" role="group" aria-label="预览">
+    <span>外观</span>
+    <button data-theme-choice="system" aria-pressed="true">跟随系统</button>
+    <button data-theme-choice="dark" aria-pressed="false">深色</button>
+    <button data-theme-choice="light" aria-pressed="false">浅色</button>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

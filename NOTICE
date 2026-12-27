@@ -1,0 +1,35 @@
+UsageBar
+A menu-bar view of AI quota usage, reading data from CodexBar.
+
+This product includes or adapts the following third-party work:
+
+1. Cindy — https://github.com/makecindy/cindy
+   Licensed under the Apache License, Version 2.0.
+   The tube, liquid surface, slosh, glass sheen, count-up, palette neutrals, motion curves and
+   panel behavior are adapted from apps/desktop/native/menubar/macos-menubar-helper.swift.
+   Changes: teal gradient liquid, pace mark, selected outline, softer hover nudge, new data model.
+   https://www.apache.org/licenses/LICENSE-2.0
+
+2. CodexBar — https://github.com/steipete/CodexBar
+   Copyright (c) Peter Steinberger. Licensed under the MIT License.
+   Provider icons (Sources/UsageBar/Resources/Icons) come from Sources/CodexBar/Resources.
+   UsageBar reads data produced by CodexBar and its CLI; it does not include CodexBar code.
+
+3. Barlow Condensed — https://github.com/jpt/barlow
+   Copyright 2017 The Barlow Project Authors. Licensed under the SIL Open Font License 1.1
+   (see Sources/UsageBar/Resources/Fonts/BarlowCondensed-OFL.txt).
+
+4. T3 Code — https://github.com/pingdotgg/t3code
+   Licensed under the MIT License (per its package.json).
+   AntigravityLedger.swift ports the Antigravity conversation-database reader
+   (antigravityUsageReader.ts: protobuf fields, model ids, request-id merging) and Prices.swift
+   the LiteLLM alias rules (usagePricing.ts). Changes: Swift, per-file cache on disk, read-only
+   opening that leaves Antigravity's folder untouched, and model-variant suffixes (-r, -n,
+   -xhigh, -tiered-high) priced as their base model.
+
+5. LiteLLM price table — https://github.com/BerriAI/litellm (MIT License)
+   model_prices_and_context_window.json is downloaded at run time to price Antigravity's tokens;
+   it is not bundled.
+
+Provider names and logos are trademarks of their respective owners and are used only to
+identify each service.
